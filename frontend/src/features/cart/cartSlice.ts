@@ -40,11 +40,11 @@ const cartSlice = createSlice({
       } else {
         state.items.push({ ...action.payload, quantity: 1 });
       }
-      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 30 });
+      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 7 });
     },
     removeFromCart: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((item) => item.productId !== action.payload);
-      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 30 });
+      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 7 });
     },
     updateQuantity: (
       state,
@@ -53,11 +53,11 @@ const cartSlice = createSlice({
       const target = state.items.find((item) => item.productId === action.payload.productId);
       if (!target) return;
       target.quantity = Math.max(1, action.payload.quantity);
-      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 30 });
+      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 7 });
     },
     clearCart: (state) => {
       state.items = [];
-      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 30 });
+      Cookies.set(STORAGE_KEY, JSON.stringify(state.items), { expires: 7 });
     },
   },
 });

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import Cookies from 'js-cookie';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Loader } from './components/Loader';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -11,6 +12,14 @@ import { Register } from './pages/Register';
 function App() {
   const dispatch = useAppDispatch();
   const { loading } = useAppSelector((state) => state.auth);
+
+  useEffect(() => {
+    const migrationFlag = Cookies.get('inventory-storage-migrated');
+    if (!migrationFlag) {
+      localStorage.clear();
+      Cookies.set('inventory-storage-migrated', '1', { expires: 7 });
+    }
+  }, []);
 
   useEffect(() => {
     dispatch(restoreSession());

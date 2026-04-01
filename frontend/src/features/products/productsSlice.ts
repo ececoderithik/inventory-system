@@ -70,7 +70,6 @@ const productsSlice = createSlice({
         state.error = null;
       })
       .addCase(getProducts.fulfilled, (state, action) => {
-        console.log('API response:', action.payload);
         state.loading = false;
         state.data = action.payload.data;
         state.responseTime = action.payload.responseTime;

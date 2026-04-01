@@ -26,13 +26,21 @@ type JwtPayload = {
 };
 
 const TOKEN_KEY = 'token';
+const TOKEN_COOKIE_OPTIONS = {
+  expires: 7,
+  secure: true,
+  sameSite: 'strict' as const,
+};
+
+const initialToken = Cookies.get(TOKEN_KEY) ?? null;
+const initialUser = initialToken ? resolveUser(initialToken) : null;
 
 const initialState: AuthState = {
-  user: null,
-  token: null,
+  user: initialUser,
+  token: initialToken,
   loading: false,
   error: null,
-  isAuthenticated: false,
+  isAuthenticated: Boolean(initialToken && initialUser),
 };
 
 function decodeJwt(token: string): JwtPayload | null {
@@ -108,7 +116,7 @@ export const loginUser = createAsyncThunk<
       return rejectWithValue('Could not resolve user from token');
     }
 
-    Cookies.set(TOKEN_KEY, token, { expires: 7 });
+    Cookies.set(TOKEN_KEY, token, TOKEN_COOKIE_OPTIONS);
     return { token, user };
   } catch (error: unknown) {
     return rejectWithValue(toErrorMessage(error));
@@ -127,7 +135,7 @@ export const restoreSession = createAsyncThunk<
     }
     const user = resolveUser(token);
     if (!user) {
-      Cookies.remove(TOKEN_KEY);
+      Cookies.remove(TOKEN_KEY, TOKEN_COOKIE_OPTIONS);
       return null;
     }
     return { token, user };
@@ -141,7 +149,7 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     logout: (state) => {
-      Cookies.remove(TOKEN_KEY);
+      Cookies.remove(TOKEN_KEY, TOKEN_COOKIE_OPTIONS);
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
