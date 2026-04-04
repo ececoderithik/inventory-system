@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+import { API_BASE_URL } from '../config/api';
 
 type RequestMetadata = {
   startTime: number;
@@ -12,7 +13,7 @@ declare module 'axios' {
 }
 
 export const http = axios.create({
-  baseURL: 'http://localhost:3000/v1',
+  baseURL: API_BASE_URL,
 });
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {

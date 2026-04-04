@@ -24,7 +24,6 @@ export class OrdersController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.USER)
   @ApiOperation({ summary: 'Create order and deduct product stock atomically' })
-  @ApiResponse({ status: 200, description: 'OK response code is not used by this endpoint.' })
   @ApiResponse({ status: 201, description: 'Order created successfully.', type: Order })
   @ApiResponse({ status: 400, description: 'Insufficient stock or invalid request.' })
   @ApiResponse({ status: 500, description: 'Payment simulation failed.' })

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import Cookies from 'js-cookie';
+import { API_BASE_URL } from '../config/api';
 
 type RequestMetadata = {
   startTime: number;
@@ -13,13 +14,15 @@ declare module 'axios' {
 }
 
 export const axiosInstance = axios.create({
-  baseURL: 'http://localhost:3000/v1',
+  baseURL: API_BASE_URL,
 });
+
+const TOKEN_KEY = 'token';
 
 axiosInstance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   config.metadata = { startTime: Date.now() };
 
-  const token = Cookies.get('token');
+  const token = Cookies.get(TOKEN_KEY);
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

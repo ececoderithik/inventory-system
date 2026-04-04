@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import Redis from 'ioredis';
+import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { CreateProductDto } from './dto/create-product.dto';
 import { ProductDocument } from './schemas/product.schema';
 import { ProductsRepository, ProductLean } from './products.repository';
@@ -13,6 +14,7 @@ export class ProductsService {
   constructor(
     private readonly productsRepository: ProductsRepository,
     @Inject(REDIS_CLIENT) private readonly redis: Redis,
+    @InjectPinoLogger(ProductsService.name) private readonly logger: PinoLogger,
   ) {}
 
   /**
@@ -40,14 +42,14 @@ export class ProductsService {
 
     const cached = await this.redis.get(cacheKey);
     if (cached) {
-      console.log('CACHE HIT');
+      this.logger.debug({ cacheKey }, 'CACHE HIT');
       return {
         source: 'cache',
         data: JSON.parse(cached) as ProductLean[],
       };
     }
 
-    console.log('CACHE MISS');
+    this.logger.debug({ cacheKey }, 'CACHE MISS');
     const data = await this.productsRepository.findAll(queryDto);
     await this.redis.set(cacheKey, JSON.stringify(data), 'EX', 60);
     return { source: 'db', data };

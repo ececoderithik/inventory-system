@@ -1,11 +1,11 @@
 {
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
-    "module": "CommonJS",
+    "module": "ESNext",
     "moduleResolution": "node",
     "verbatimModuleSyntax": false,
     "jsx": "react-jsx",
     "esModuleInterop": true,
-    "types": ["jest", "node", "vite/client"]
+    "types": ["jest", "node", "vite/client", "@testing-library/jest-dom"]
   }
 }
